@@ -1,9 +1,2 @@
-__pycache__/
-.idea/
-.vs/
-output/
-.md/
-dist/
-
-*.exe
-*.bat
+rust-build/
+docs/

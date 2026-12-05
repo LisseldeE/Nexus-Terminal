@@ -9,9 +9,11 @@
 
 ## 项目简介
 
-Nexus Terminal 是一款基于 Python 的轻量级终端辅助工具，提供多种预设命令以及自定义快捷命令映射，优化终端操作体验，提升使用效率。
+Nexus Terminal 是一款基于 Rust 的轻量级终端辅助工具，提供多种预设命令以及自定义快捷命令映射，优化终端操作体验，提升使用效率。
 
 无需繁琐的命令参数记忆，通过交互式菜单或简洁的命令行调用，即可快速完成隧道建立、端口管理、文件下载、HTTP 服务启动等日常开发操作。
+
+项目最初使用 Python 编写，现已完成 Rust 重构：启动更快、内存占用更低。
 
 ## 项目截图
 
@@ -21,7 +23,6 @@ Nexus Terminal 是一款基于 Python 的轻量级终端辅助工具，提供多
 
 - **项目名称**: Nexus Terminal
 - **项目作者**: Lisselde_E
-- **项目主页**: https://lisseldee.github.io/#6
 - **项目仓库**: https://github.com/LisseldeE/Nexus-Terminal
 
 ## 下载
@@ -102,27 +103,49 @@ Nexus Terminal 是一款基于 Python 的轻量级终端辅助工具，提供多
 
 ## 命令列表
 
-详见 [命令列表](https://github.com/LisseldeE/Nexus-Terminal/blob/main/NT.md)
+| 命令 | 说明 |
+|------|------|
+| `nt` | 进入交互模式 |
+| `nt u <port>` / `nt u <url>` | 建立 Cloudflare 隧道 |
+| `nt u -v6 <port>` | 使用 IPv6 建立隧道 |
+| `nt url <url>` | 通过完整 URL 建立隧道 |
+| `nt server <port>` / `nt s <port>` | 启动 HTTP 文件服务器 |
+| `nt ip` | 显示本机 IP 地址 |
+| `nt ports` | 列出监听端口及进程 |
+| `nt kill [port]` | 按端口终止进程 |
+| `nt monitor [port]` | 实时监控端口进程 |
+| `nt download <url>` | 多线程下载文件 |
+| `nt dns <domain \| ip>` | 查询 DNS 记录或反向解析 |
+| `nt scan <host> [ports]` | 端口扫描 |
+| `nt http <url>` | 发送 HTTP GET 请求 |
+| `nt trace <host>` | 路由追踪 |
+| `nt hash [file]` | 计算 MD5/SHA1/SHA256 |
+| `nt hosts` | 管理 hosts 文件 |
+| `nt tool [jurisdiction <user>]` | 系统工具集 |
+| `nt install cf` | 安装 cloudflared |
+| `nt renew` | 检查更新 |
+| `nt c` / `nt c -ls` / `nt c -rm <prefix>` | 自定义命令向导 / 列表 / 删除 |
+| `nt <prefix>` | 执行自定义命令 |
+| `nt help` / `nt version` | 显示帮助 / 版本信息 |
 
 ## 交互模式
 
 直接输入 `nt`（无参数）进入交互模式：
 
 ```
-Nexus Terminal R1.1.0.0 - 交互模式
+Nexus Terminal R1.3.3.0 - 交互模式
 ↑↓ 选择  Enter 确认  Esc 退出
 
-❯ url      建立隧道
-  server   启动 HTTP 文件服务器
+❯ dns      查询 DNS 记录
+  download 多线程下载文件
+  hash     计算文件哈希
+  hosts    管理 hosts 文件
+  http     发送 HTTP 请求
   install  安装组件
   ip       显示本机 IP 地址
-  ports    列出监听端口
-  kill     终止占用端口的进程
-  download 多线程下载文件
-  tool     系统工具集
-  version  显示版本信息
-  custom   自定义命令管理
-  ...      ...
+  ...
+  help     显示帮助
+  exit     退出
 ```
 
 ### 按键操作
@@ -148,7 +171,7 @@ Nexus Terminal R1.1.0.0 - 交互模式
 }
 ```
 
-保留前缀（不可用于自定义命令）：`help` `url` `version` `u` `c` `install` `ip` `server` `s` `ports` `kill` `download` `tool`
+保留前缀（不可用于自定义命令）：`help` `url` `version` `u` `c` `install` `ip` `server` `s` `ports` `kill` `download` `tool` `renew` `monitor` `hash` `trace`
 
 ## 更新日志
 
@@ -156,16 +179,17 @@ Nexus Terminal R1.1.0.0 - 交互模式
 
 ## 技术栈
 
-- Python 3.x
-- 纯标准库（零第三方依赖）
-- Nuitka 编译打包，单文件分发
+- Rust 2021 Edition
+- 主要依赖：`crossterm`、`ureq`、`serde`、`sysinfo`、`tiny_http`、`windows-sys`、`zip`
+- 静态链接 CRT，无额外运行时依赖
+- Cargo 构建，发布为单个 `nt.exe`
 
 ## 安装与运行
 
 ### 系统要求
 
 - Windows 10 或更高版本
-- Python 3.6 或更高版本（源码运行时）
+- 运行时无需安装 Python 或其他组件
 
 ### 运行方法
 

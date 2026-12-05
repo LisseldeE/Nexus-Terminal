@@ -9,9 +9,11 @@
 
 ## Project Introduction
 
-Nexus Terminal is a lightweight Python-based terminal assistant tool that provides a rich set of built-in commands alongside custom command shortcuts, streamlining your terminal workflow and boosting productivity.
+Nexus Terminal is a lightweight Rust-based terminal assistant tool that provides a rich set of built-in commands alongside custom command shortcuts, streamlining your terminal workflow and boosting productivity.
 
 No need to memorize complex command parameters. Whether through an intuitive interactive menu or concise CLI calls, you can quickly set up tunnels, manage ports, download files, spin up HTTP servers, and handle other everyday development tasks.
+
+The project was originally written in Python and has since been refactored in Rust: faster startup, lower memory usage.
 
 ## Screenshots
 
@@ -21,7 +23,6 @@ No need to memorize complex command parameters. Whether through an intuitive int
 
 - **Project Name**: Nexus Terminal
 - **Project Author**: Lisselde_E
-- **Project Homepage**: https://lisseldee.github.io/#6
 - **Project Repository**: https://github.com/LisseldeE/Nexus-Terminal
 
 ## Download
@@ -102,27 +103,47 @@ Download `nt.exe` and place it in `C:\Windows\System32\`. The `nt` command will 
 
 ## Command List
 
-See [Command List](https://github.com/LisseldeE/Nexus-Terminal/blob/main/NT.md)
+| Command | Description |
+|---------|-------------|
+| `nt` | Enter interactive mode |
+| `nt u <port>` / `nt u <url>` | Create a Cloudflare tunnel |
+| `nt u -v6 <port>` | Create an IPv6 tunnel |
+| `nt url <url>` | Create a tunnel from a full URL |
+| `nt server <port>` / `nt s <port>` | Start the HTTP file server |
+| `nt ip` | Show local IP addresses |
+| `nt ports` | List listening ports and processes |
+| `nt kill [port]` | Kill the process on a port |
+| `nt monitor [port]` | Monitor a port process in real time |
+| `nt download <url>` | Multi-threaded file download |
+| `nt dns <domain \| ip>` | DNS lookup or reverse lookup |
+| `nt scan <host> [ports]` | Scan ports |
+| `nt http <url>` | Send an HTTP GET request |
+| `nt trace <host>` | Trace the route to a host |
+| `nt hash [file]` | Calculate MD5/SHA1/SHA256 |
+| `nt hosts` | Manage the hosts file |
+| `nt tool [jurisdiction <user>]` | System tools |
+| `nt install cf` | Install cloudflared |
+| `nt renew` | Check for updates |
+| `nt c` / `nt c -ls` / `nt c -rm <prefix>` | Custom command wizard / list / delete |
+| `nt <prefix>` | Run a custom command |
+| `nt help` / `nt version` | Show help / version |
 
 ## Interactive Mode
 
 Type `nt` (no arguments) to enter interactive mode:
 
 ```
-Nexus Terminal R1.1.0.0 - Interactive Mode
+Nexus Terminal R1.3.3.0 - Interactive Mode
 Up/Down Navigate  Enter Confirm  Esc Cancel
 
-❯ url      Create a tunnel
-  server   Start HTTP file server
+❯ dns      Query DNS records
+  download Multi-threaded file download
+  hash     Calculate file hashes
+  hosts    Manage the hosts file
+  http     Send an HTTP request
   install  Install components
   ip       Show local IP addresses
-  ports    List listening ports
-  kill     Kill process by port
-  download Multi-threaded file download
-  tool     System tools
-  version  Show version information
-  custom   Custom command management
-  ...      [custom command list]
+  ...
   help     Show help message
   exit     Exit
 ```
@@ -158,16 +179,17 @@ See [Changelog](CHANGELOG.md)
 
 ## Tech Stack
 
-- Python 3.x
-- Pure standard library (zero third-party dependencies)
-- Compiled with Nuitka for single-file distribution
+- Rust 2021 Edition
+- Main dependencies: `crossterm`, `ureq`, `serde`, `sysinfo`, `tiny_http`, `windows-sys`, `zip`
+- Statically linked CRT with no extra runtime dependencies
+- Built with Cargo and shipped as a single `nt.exe`
 
 ## Installation & Running
 
 ### System Requirements
 
 - Windows 10 or higher
-- Python 3.6 or higher (when running from source)
+- No Python or other runtime is required
 
 ### How to Run
 
